@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 Creator-Engineer Roadmap</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fdfbf7; /* Warm neutral background */
+            color: #1c1917;
+        }https://gemini.google.com/share/6152cac7af1e
+
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        /* Chart Container Styling - MANDATORY */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 350px;
+        }
+
+        /* Custom Scrollbar for action lists */
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #f5f5f4;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background-color: #d6d3d1;
+            border-radius: 20px;
+        }
+
+        /* Timeline Node Active State */
+        .timeline-node.active {
+            background-color: #ea580c; /* Orange-600 */
+            color: white;
+            border-color: #ea580c;
+        }
+        .timeline-line.active {
+            background-color: #ea580c;
+        }
+
+        /* Transition utilities */
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- Chosen Palette: Warm Neutrals (Stone/Orange/Slate) -->
+    <!-- Application Structure Plan:
+         1. Header: User context (Mac M2, B.Tech) and global timeline progress.
+         2. Main Layout (Two Columns on Desktop):
+            - Left: Interactive Vertical Timeline Navigation. Allows linear traversal.
+            - Right: Dynamic "Mission Control" Dashboard. Updates based on selection.
+         3. Dashboard Components:
+            - Overview Header: Dates & Focus.
+            - Skill DNA Chart: Radar chart showing the balance of Tech vs. Creative vs. Soft skills for the specific block.
+            - Action Center: Interactive checklist of specific tasks from the report.
+            - Tool Stack: Tags for software used.
+            - Milestone Trophy: Visual goal representation.
+         4. Rationale: This structure separates the "When" (timeline) from the "What" (dashboard), allowing the user to focus on one 6-week sprint at a time without being overwhelmed by the whole year.
+    -->
+
+    <!-- Header Section -->
+    <header class="bg-white border-b border-stone-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+                <div class="bg-stone-900 text-white p-2 rounded-lg">
+                    <i class="fa-brands fa-apple text-2xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold tracking-tight text-stone-900">2026 Skills Roadmap</h1>
+                    <p class="text-xs text-stone-500 font-medium">The Creator-Engineer Plan • B.Tech Sem 2 • Mac M2</p>
+                </div>
+            </div>
+            <div class="hidden md:flex items-center gap-6">
+                 <div class="text-right">
+                    <p class="text-xs text-stone-400 uppercase tracking-wider font-bold">Current Date</p>
+                    <p class="text-sm font-semibold text-stone-700" id="current-date-display">Jan 16, 2026</p>
+                </div>
+                <div class="h-8 w-px bg-stone-200"></div>
+                <div class="text-right">
+                    <p class="text-xs text-stone-400 uppercase tracking-wider font-bold">Tool Suite</p>
+                    <p class="text-sm font-semibold text-blue-600">Apple Creator Studio</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+        <!-- Left Column: Interactive Timeline Navigation -->
+        <!-- Visualization & Content Choices:
+             - Vertical Timeline: Clearly shows progression and sequence.
+             - Interaction: Click to select block.
+             - Visual Feedback: Active state highlighting.
+             - Justification: Best way to navigate a chronological roadmap.
+        -->
+        <nav class="lg:col-span-3 lg:h-[calc(100vh-8rem)] lg:sticky lg:top-24 overflow-y-auto custom-scroll pr-2">
+            <div class="mb-4">
+                <p class="text-sm font-bold text-stone-400 uppercase tracking-wider mb-4">Timeline Navigation</p>
+            </div>
+            <div class="relative pl-4 border-l-2 border-stone-200" id="timeline-container">
+                <!-- Javascript will populate timeline nodes here -->
+            </div>
+        </nav>
+
+        <!-- Right Column: Dynamic Dashboard -->
+        <div class="lg:col-span-9 flex flex-col gap-6" id="dashboard-content">
+            <!-- Intro Context -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-stone-100">
+                <p class="text-stone-600 leading-relaxed">
+                    Select a block from the timeline to view your detailed training schedule. Each block is designed to balance your engineering workload with creative skill acquisition, utilizing your MacBook Air M2 and the Apple Creator Studio suite.
+                </p>
+            </div>
+
+            <!-- Dynamic Block Details -->
+            <div id="block-detail-view" class="hidden flex-col gap-6 fade-in">
+                
+                <!-- Title & Header -->
+                <div class="bg-stone-900 text-white rounded-2xl p-8 shadow-lg relative overflow-hidden">
+                    <div class="relative z-10">
+                        <div class="flex flex-wrap items-center gap-3 mb-2">
+                            <span id="detail-id" class="px-3 py-1 bg-white/20 rounded-full text-xs font-bold tracking-wider uppercase backdrop-blur-sm">Block 1</span>
+                            <span id="detail-dates" class="text-orange-400 font-mono font-medium">Jan 29 – Mar 12</span>
+                        </div>
+                        <h2 id="detail-title" class="text-3xl md:text-4xl font-bold mb-2">Digital Design & Motion</h2>
+                        <p id="detail-focus" class="text-stone-300 text-lg">Focus: Creating the "Ingredients"</p>
+                    </div>
+                    <!-- Decorative background element -->
+                    <div class="absolute -right-10 -bottom-10 text-stone-800 opacity-20">
+                        <i id="detail-icon" class="fa-solid fa-layer-group text-9xl"></i>
+                    </div>
+                </div>
+
+                <!-- Stats & Tools Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    
+                    <!-- Skill DNA Chart -->
+                    <!-- Visualization Choice: Radar Chart
+                         - Goal: Show the multi-dimensional nature of the roadmap (Tech vs Creative vs Life).
+                         - Interaction: Hover for values.
+                         - Library: Chart.js
+                    -->
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-stone-100 flex flex-col">
+                        <h3 class="text-sm font-bold text-stone-400 uppercase tracking-wider mb-4">Skill Composition</h3>
+                        <div class="chart-container flex-grow flex items-center justify-center">
+                            <canvas id="skillRadarChart"></canvas>
+                        </div>
+                        <p class="text-xs text-stone-500 text-center mt-2 italic">Relative focus intensity for this 6-week block.</p>
+                    </div>
+
+                    <!-- Software Stack & Context -->
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-stone-100 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-sm font-bold text-stone-400 uppercase tracking-wider mb-4">Software & Tools</h3>
+                            <div id="detail-tools" class="flex flex-wrap gap-2 mb-6">
+                                <!-- JS Populated -->
+                            </div>
+                        </div>
+                        
+                        <div class="bg-orange-50 rounded-xl p-5 border border-orange-100">
+                            <h3 class="text-orange-800 font-bold mb-2 flex items-center gap-2">
+                                <i class="fa-solid fa-trophy"></i> Milestone Goal
+                            </h3>
+                            <p id="detail-milestone" class="text-stone-700 font-medium">Create a vector diagram.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Items Checklist -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-stone-100">
+                    <h3 class="text-sm font-bold text-stone-400 uppercase tracking-wider mb-4">Key Actions & Drills</h3>
+                    <div id="detail-actions" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- JS Populated Checkboxes -->
+                    </div>
+                </div>
+
+            </div> <!-- End Detail View -->
+
+            <!-- Placeholder View (Initial State) -->
+            <div id="placeholder-view" class="flex flex-col items-center justify-center h-96 bg-white rounded-2xl border-2 border-dashed border-stone-200 text-center p-8">
+                <div class="w-16 h-16 bg-stone-100 rounded-full flex items-center justify-center mb-4 text-stone-400">
+                    <i class="fa-solid fa-arrow-left text-xl lg:block hidden"></i>
+                    <i class="fa-solid fa-arrow-up text-xl lg:hidden block"></i>
+                </div>
+                <h3 class="text-xl font-bold text-stone-700">Ready to Start?</h3>
+                <p class="text-stone-500 max-w-md mx-auto mt-2">Select "Pre-Game" from the timeline to begin your journey.</p>
+                <button onclick="selectBlock(0)" class="mt-6 px-6 py-2 bg-stone-900 text-white rounded-lg hover:bg-stone-800 transition-colors font-medium">
+                    Initialize Pre-Game
+                </button>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-stone-200 mt-12 py-8">
+        <div class="max-w-7xl mx-auto px-4 text-center text-stone-400 text-sm">
+            <p>Generated for 2026 Academic Year • B.Tech Curriculum Aligned</p>
+        </div>
+    </footer>
+
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <script>
+        // --- Data Storage ---
+        // Based on "roadmap_2026.md"
+        const roadmapData = [
+            {
+                id: "Pre-Game",
+                title: "The Setup",
+                dates: "Jan 16 – Jan 28",
+                duration: "12 Days",
+                focus: "Mac Workflow & Speed",
+                icon: "fa-solid fa-gauge-high",
+                tools: ["Spotlight", "Hot Corners", "Finder"],
+                milestone: "Zero friction before the software drops.",
+                // Skill DNA: [Technical, Creative, Strategic, Life/Soft]
+                skillDNA: [80, 10, 90, 20],
+                actions: [
+                    "Master Spotlight (Cmd + Space) for apps & math.",
+                    "Configure Hot Corners for Desktop/Launchpad.",
+                    "Create folder structure: Sem2 > Subject > Assignments.",
+                    "Clean up Desktop & Downloads folder."
+                ]
+            },
+            {
+                id: "Block 1",
+                title: "Digital Design & Motion",
+                dates: "Jan 29 – Mar 12",
+                duration: "6 Weeks",
+                focus: "Creating the 'Ingredients'",
+                icon: "fa-solid fa-pen-nib",
+                tools: ["Pixelmator Pro", "Apple Motion"],
+                milestone: "Create a high-quality, vector-based diagram for a CS concept & a YouTube-style thumbnail.",
+                skillDNA: [20, 90, 30, 10],
+                actions: [
+                    "Pixelmator: Master Subject Selection (AI tool).",
+                    "Pixelmator: Understand Vector vs. Raster layers.",
+                    "Pixelmator: Learn Masking techniques.",
+                    "Motion: Explore Behaviors (Spin, Throw, Fade).",
+                    "Motion: Understand the Inspector panel."
+                ]
+            },
+            {
+                id: "Block 2",
+                title: "Video Storytelling",
+                dates: "Mar 13 – Apr 23",
+                duration: "6 Weeks",
+                focus: "Visual Communication & Narrative",
+                icon: "fa-solid fa-film",
+                tools: ["Final Cut Pro", "Apple Motion"],
+                milestone: "Produce a 60-second 'Concept Explainer' video or a high-quality Travel/Vlog edit.",
+                skillDNA: [40, 90, 50, 60],
+                actions: [
+                    "FCP: Master the Magnetic Timeline.",
+                    "FCP: Practice J-Cuts and L-Cuts.",
+                    "FCP: Learn Color Balance basics.",
+                    "Integration: Publish a title template from Motion to FCP."
+                ]
+            },
+            {
+                id: "Block 3",
+                title: "The Business Suite",
+                dates: "Apr 24 – Jun 4",
+                duration: "6 Weeks",
+                focus: "Data Logic & Persuasion",
+                icon: "fa-solid fa-briefcase",
+                tools: ["Apple Numbers", "Keynote"],
+                milestone: "Build a dynamic Student Budget Tracker and a 5-slide 'Pitch Deck'.",
+                skillDNA: [60, 40, 90, 50],
+                actions: [
+                    "Numbers: Learn VLOOKUP (or XLOOKUP) & IF statements.",
+                    "Numbers: Master Pivot Tables for datasets.",
+                    "Keynote: Use 'Magic Move' transitions.",
+                    "Keynote: Animate Object Builds sequentially.",
+                    "Keynote: Use iPhone/Watch as remote control."
+                ]
+            },
+            {
+                id: "Block 4",
+                title: "The Engineer's Core",
+                dates: "Jun 5 – Jul 16",
+                duration: "6 Weeks",
+                focus: "The 'Black Screen' (Unix/Linux)",
+                icon: "fa-solid fa-terminal",
+                tools: ["Terminal (Zsh)", "Git", "GitHub"],
+                milestone: "Navigate file system without Finder for a week. Host a site on GitHub.",
+                skillDNA: [100, 10, 40, 20],
+                actions: [
+                    "Navigation: cd, ls, pwd, mkdir, touch, rm.",
+                    "Git Init: Start tracking a project.",
+                    "Git Commit: git add . and git commit -m.",
+                    "Git Push: Push code to GitHub repository."
+                ]
+            },
+            {
+                id: "Block 5",
+                title: "Data Foundations",
+                dates: "Jul 17 – Aug 27",
+                duration: "6 Weeks",
+                focus: "Talking to Databases",
+                icon: "fa-solid fa-database",
+                tools: ["Terminal", "SQLite"],
+                milestone: "Build a personal database of 'Books Read' or 'Movies' and query trends.",
+                skillDNA: [95, 10, 60, 10],
+                actions: [
+                    "Master SELECT, FROM, WHERE queries.",
+                    "Use Aggregates: COUNT, AVG, SUM.",
+                    "Understand Primary Keys.",
+                    "Perform basic Table Joins."
+                ]
+            },
+            {
+                id: "Block 6",
+                title: "The Aesthetic Trio",
+                dates: "Aug 28 – Oct 8",
+                duration: "6 Weeks",
+                focus: "Visual Sensibility",
+                icon: "fa-solid fa-eye",
+                tools: ["Mobile Camera", "Mirror", "Pen"],
+                milestone: "Portfolio of composition shots, color analysis, and calligraphy notes.",
+                skillDNA: [10, 80, 20, 90],
+                actions: [
+                    "Photography: Master Rule of Thirds & Leading Lines.",
+                    "Photo Goal: 1 photo/day strictly following rules.",
+                    "Color: Identify Warm vs. Cool undertones.",
+                    "Color: Analyze wardrobe contrast levels.",
+                    "Calligraphy: Learn Faux Calligraphy (thick downstrokes)."
+                ]
+            },
+            {
+                id: "Block 7",
+                title: "Future Proofing",
+                dates: "Oct 9 – Nov 19",
+                duration: "6 Weeks",
+                focus: "AI & Prompt Engineering",
+                icon: "fa-solid fa-robot",
+                tools: ["Local LLMs", "Ollama", "LM Studio"],
+                milestone: "Use local AI to debug code or summarize a research paper step-by-step.",
+                skillDNA: [80, 50, 80, 30],
+                actions: [
+                    "Install/Run local models (Llama 3/Mistral) offline.",
+                    "Practice 'Chain of Thought' prompting.",
+                    "Use Role Prompting ('Act as a Senior Engineer...').",
+                    "Integrate AI into coding workflow."
+                ]
+            },
+            {
+                id: "Block 8",
+                title: "The Tactical Trio",
+                dates: "Nov 20 – Dec 31",
+                duration: "6 Weeks",
+                focus: "Physical Skills & Charisma",
+                icon: "fa-solid fa-hand-fist",
+                tools: ["Rope", "Voice Recorder", "Playing Cards"],
+                milestone: "Tie knots blindfolded, modulated voice recording, clean riffle shuffle.",
+                skillDNA: [10, 40, 30, 100],
+                actions: [
+                    "Knots: Master Bowline (Rescue) & Square Knot.",
+                    "Voice: Practice Pacing (slowing down).",
+                    "Voice: Practice Pitch modulation.",
+                    "Cards: Master Riffle Shuffle with Bridge finish.",
+                    "Cards: Practice Overhand Shuffle."
+                ]
+            }
+        ];
+
+        // --- State Management ---
+        let currentBlockIndex = null;
+        let radarChartInstance = null;
+
+        // --- Core Logic ---
+
+        function init() {
+            renderTimeline();
+            // Start clock
+            const now = new Date();
+            document.getElementById('current-date-display').innerText = now.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        }
+
+        function renderTimeline() {
+            const container = document.getElementById('timeline-container');
+            container.innerHTML = '';
+
+            roadmapData.forEach((block, index) => {
+                const node = document.createElement('div');
+                node.className = `group relative mb-8 pl-8 cursor-pointer transition-all duration-300`;
+                node.onclick = () => selectBlock(index);
+                
+                // Timeline dot
+                const dot = document.createElement('div');
+                dot.className = `timeline-node absolute -left-[9px] top-1 w-4 h-4 rounded-full border-2 border-stone-300 bg-white group-hover:border-orange-500 group-hover:scale-110 transition-all z-10`;
+                dot.id = `dot-${index}`;
+
+                // Content
+                node.innerHTML = `
+                    <div class="flex flex-col">
+                        <span class="text-xs font-mono font-bold text-stone-400 group-hover:text-orange-500 transition-colors">${block.dates}</span>
+                        <h4 class="text-lg font-bold text-stone-700 group-hover:text-stone-900">${block.title}</h4>
+                        <span class="text-sm text-stone-500">${block.focus}</span>
+                    </div>
+                `;
+                
+                node.prepend(dot);
+                container.appendChild(node);
+            });
+        }
+
+        function selectBlock(index) {
+            currentBlockIndex = index;
+            const block = roadmapData[index];
+
+            // 1. Update Navigation States
+            document.querySelectorAll('.timeline-node').forEach((el, i) => {
+                if (i === index) el.classList.add('active');
+                else el.classList.remove('active');
+            });
+
+            // 2. Show/Hide Views
+            document.getElementById('placeholder-view').classList.add('hidden');
+            const detailView = document.getElementById('block-detail-view');
+            detailView.classList.remove('hidden');
+            
+            // Retrigger animation
+            detailView.classList.remove('fade-in');
+            void detailView.offsetWidth; // Trigger reflow
+            detailView.classList.add('fade-in');
+
+            // 3. Populate Data
+            document.getElementById('detail-id').innerText = block.id;
+            document.getElementById('detail-dates').innerText = `${block.dates} • ${block.duration}`;
+            document.getElementById('detail-title').innerText = block.title;
+            document.getElementById('detail-focus').innerText = `Focus: ${block.focus}`;
+            document.getElementById('detail-icon').className = `${block.icon} text-9xl`;
+
+            // Tools
+            const toolContainer = document.getElementById('detail-tools');
+            toolContainer.innerHTML = '';
+            block.tools.forEach(tool => {
+                const tag = document.createElement('span');
+                tag.className = 'px-3 py-1 bg-stone-100 text-stone-600 rounded-lg text-sm font-medium border border-stone-200';
+                tag.innerText = tool;
+                toolContainer.appendChild(tag);
+            });
+
+            // Milestone
+            document.getElementById('detail-milestone').innerText = block.milestone;
+
+            // Actions
+            const actionsContainer = document.getElementById('detail-actions');
+            actionsContainer.innerHTML = '';
+            block.actions.forEach((action, i) => {
+                const div = document.createElement('div');
+                div.className = 'flex items-start gap-3 p-3 rounded-lg hover:bg-stone-50 transition-colors';
+                div.innerHTML = `
+                    <div class="mt-1 flex-shrink-0">
+                        <input type="checkbox" id="action-${index}-${i}" class="w-4 h-4 text-orange-600 rounded border-gray-300 focus:ring-orange-500 cursor-pointer">
+                    </div>
+                    <label for="action-${index}-${i}" class="text-stone-600 text-sm cursor-pointer select-none leading-relaxed">${action}</label>
+                `;
+                actionsContainer.appendChild(div);
+            });
+
+            // 4. Update Chart
+            updateRadarChart(block.skillDNA);
+        }
+
+        // --- Chart.js Logic ---
+        function updateRadarChart(dataValues) {
+            const ctx = document.getElementById('skillRadarChart').getContext('2d');
+
+            if (radarChartInstance) {
+                radarChartInstance.destroy();
+            }
+
+            radarChartInstance = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['Technical', 'Creative', 'Strategic', 'Life/Soft'],
+                    datasets: [{
+                        label: 'Skill Focus Intensity',
+                        data: dataValues,
+                        backgroundColor: 'rgba(234, 88, 12, 0.2)', // Orange-600 low opacity
+                        borderColor: 'rgba(234, 88, 12, 1)', // Orange-600
+                        pointBackgroundColor: 'rgba(255, 255, 255, 1)',
+                        pointBorderColor: '#ea580c',
+                        borderWidth: 2,
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: 'rgb(255, 99, 132)'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            angleLines: { color: '#e5e5e5' },
+                            grid: { color: '#e5e5e5' },
+                            pointLabels: {
+                                font: { size: 12, family: 'Inter', weight: 'bold' },
+                                color: '#44403c'
+                            },
+                            suggestedMin: 0,
+                            suggestedMax: 100,
+                            ticks: { display: false } // Hide numbers on axis for cleaner look
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: '#1c1917',
+                            titleFont: { family: 'Inter' },
+                            bodyFont: { family: 'Inter' },
+                            padding: 10,
+                            displayColors: false
+                        }
+                    }
+                }
+            });
+        }
+
+        // Initialize on Load
+        window.addEventListener('DOMContentLoaded', init);
+
+    </script>
+</body>
+</html>
